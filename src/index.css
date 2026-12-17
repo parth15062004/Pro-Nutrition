@@ -1,0 +1,328 @@
+
+:root {
+  /* Brand Core Identity */
+  --accent-primary: #1F5A46;        /* Refined athletic deep green */
+  --accent-primary-hover: #174535;
+  --accent-light: #E4EDE8;          /* Soft secondary green tint */
+  --accent-light-tint: rgba(31, 90, 70, 0.05);
+  --accent-gold: #C6A15B;           /* Warm champagne/gold accent */
+  --accent-red: #8F2D36;            /* Subtle pre-workout accent */
+
+  /* Light Theme (Neutral Ivory) */
+  --bg-page: #F8F7F4;               /* Clean neutral ivory, zero green tint */
+  --bg-surface: #FFFFFF;            /* Pure white surfaces */
+  --bg-surface-alt: #F2F1ED;        /* Soft neutral grey-ivory contrast band */
+  --bg-card: #FFFFFF;               /* Solid crisp card base */
+  --bg-card-hover: #FFFFFF;
+  
+  --color-primary: #151515;         /* Deep neutral black/charcoal */
+  --color-body-text: #151515;       /* Crisp high-contrast body */
+  --color-muted: #60636A;           /* Refined neutral slate */
+  --color-subtle: #8E929B;          /* Delicate caption text */
+
+  --border-subtle: #DFDFDA;
+  --border-medium: #C8C7C0;
+  --border-accent: rgba(31, 90, 70, 0.35);
+
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.96);
+  --glass-border: #DFDFDA;
+  --glass-backdrop-blur: blur(16px);
+
+  /* Clean Lighting - zero murky radial halos */
+  --glow-hero-cream: none;
+  --glow-green-subtle: none;
+
+  /* Typography */
+  --font-display: "Barlow Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  
+  /* Elevation & Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.09), 0 4px 8px rgba(0, 0, 0, 0.03);
+  --shadow-drawer: -12px 0 36px rgba(0, 0, 0, 0.12);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.18);
+
+  /* Layout & Transitions */
+  --max-width: 1240px;
+  --gutter: 2rem;
+  --transition-fast: 160ms cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-smooth: 260ms cubic-bezier(0.25, 1, 0.5, 1);
+  --theme-transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+/* ==========================================================================
+   DARK THEME
+   Disciplined luxury black aesthetic — true neutral blacks, crisp typography
+   ========================================================================== */
+[data-theme="dark"] {
+  --accent-primary: #2E7D63;        /* Refined emerald green */
+  --accent-primary-hover: #389577;
+  --accent-light: rgba(46, 125, 99, 0.16);
+  --accent-light-tint: rgba(46, 125, 99, 0.08);
+  --accent-gold: #D4B06A;
+  --accent-red: #A8444E;
+
+  --bg-page: #080808;               /* True neutral black */
+  --bg-navbar: #0C0C0C;
+  --bg-surface: #101010;            /* Crisp neutral dark surface */
+  --bg-surface-alt: #161616;        /* Subtle contrast charcoal band */
+  --bg-card: #141414;               /* Solid dark surface */
+  --bg-card-hover: #1C1C1C;
+
+  --color-primary: #F5F4F0;         /* Pure warm-white text */
+  --color-body-text: #E0DFDB;       /* High-contrast neutral body */
+  --color-muted: #9E9E9E;           /* Clean neutral grey */
+  --color-subtle: #666666;
+
+  --border-subtle: #222222;
+  --border-medium: #333333;
+  --border-accent: rgba(46, 125, 99, 0.35);
+
+  --glass-bg: rgba(12, 12, 12, 0.88);
+  --glass-bg-elevated: rgba(18, 18, 18, 0.96);
+  --glass-border: #242424;
+
+  --glow-hero-cream: none;
+  --glow-green-subtle: none;
+
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.6);
+  --shadow-drawer: -14px 0 42px rgba(0, 0, 0, 0.7);
+  --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.75);
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-body-text);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  transition: var(--theme-transition);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--bg-page);
+  color: var(--color-body-text);
+  transition: var(--theme-transition);
+}
+
+/* Base Headings & Type */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: color 240ms ease;
+}
+
+p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  transition: color 240ms ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all var(--transition-fast);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Utility Containers */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Sophisticated Architectural Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-primary);
+  color: var(--bg-page);
+  border: 1px solid var(--color-primary);
+  padding: 0.85rem 1.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-smooth), border-color var(--transition-smooth), transform var(--transition-fast), box-shadow var(--transition-smooth), color var(--transition-fast);
+}
+
+[data-theme="dark"] .btn-primary {
+  background-color: var(--color-primary);
+  color: #080808;
+  border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #080808;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--border-medium);
+  padding: 0.85rem 1.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--bg-page);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: #080808;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 0;
+  border-bottom: 1.5px solid var(--color-primary);
+}
+
+.btn-ghost:hover {
+  opacity: 0.75;
+}
+
+/* Section Header Typography */
+.section-header {
+  margin-bottom: 2.75rem;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.65rem;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--color-muted);
+  max-width: 620px;
+}
+
+/* Subtle badge */
+.badge-tag {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--color-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+/* Accessibility Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Disable body scroll when modal or drawer is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+  .section-title {
+    font-size: 1.75rem;
+  }
+}

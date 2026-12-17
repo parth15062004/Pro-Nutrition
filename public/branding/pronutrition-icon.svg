@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" role="img" aria-label="Pro Nutrition Monogram">
+  <rect width="32" height="32" rx="4" fill="currentColor" fill-opacity="0.08"/>
+  <!-- Primary P Stem -->
+  <path d="M6 5.5h5.5v21H6V5.5z" fill="currentColor"/>
+  <!-- P Loop -->
+  <path d="M11.5 5.5H20c4.2 0 6.5 2.4 6.5 6s-2.3 6-6.5 6h-8.5v-12zm5 3.8v4.4h3.2c1.6 0 2.4-.6 2.4-2.2 0-1.5-.8-2.2-2.4-2.2h-3.2z" fill="currentColor"/>
+  <!-- N Performance Chevron -->
+  <path d="M15.5 17.5L25 26.5h-5.2l-6.2-6 1.9-3z" fill="#1F5A46"/>
+</svg>
