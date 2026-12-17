@@ -46,8 +46,6 @@ a-pro-nutrition/
 │   ├── .env.example     # Backend environment variable template
 │   ├── package.json
 │   └── server.js        # Express application entry point
-├── docs/
-│   └── viva/            # Architecture handbook, API reference & Postman collection
 ├── public/
 │   ├── branding/        # Light/dark SVG logos and icon
 │   └── images/          # Dual-theme hero posters and product photography
@@ -179,5 +177,3 @@ npm run dev
 | `/api/v1/wishlist` | `wishlistRoutes.js` | `GET /`, `POST /items`, `DELETE /items`, `POST /merge` |
 | `/api/v1/orders` | `orderRoutes.js` | `POST /` (COD checkout), `GET /me`, `GET /:orderNumber`, `PATCH /:orderNumber/cancel` |
 | `/api/v1/user` | `userRoutes.js` | Profile (`GET /profile`, `PATCH /profile`) & saved addresses (`GET/POST /addresses`, `PATCH/DELETE /addresses/:addressId`, `PATCH /addresses/:addressId/default`) |
-
-Full endpoint schemas, request/response examples, and a ready-to-import Postman collection are available in [`docs/viva/`](./docs/viva/00_START_HERE.md).
